@@ -17,7 +17,7 @@ import java.util.function.Function;
 
 @Service
 public class JwtService {
-    private static final String SECRET_KEY="REDACTED";
+    private static final String SECRET_KEY=System.getenv("JWT_SECRET_KEY");
     public String extractUsername(String token) {
             return extractClaim(token, Claims::getSubject);
     }
